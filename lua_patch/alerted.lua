@@ -4,22 +4,20 @@
 
 local Alerted = {}
 
--- Все шансы вражеских/боссовых зачарований режутся минимум вдвое
 Alerted.ENEMY_ENCHANT_MULT = 0.5
--- Нерф редких/эпических ваучеров игрока
 Alerted.RARE_EPIC_CHANCE = 0.10
 Alerted.LIFESTEAL_HEAL_PCT = 0.15
 
--- Баффы встревоженных локаций
 Alerted.SYNDICATE_HEAL_THRESHOLD = 0.50
-Alerted.SYNDICATE_HEAL_AMOUNT = 0.20 -- +20% HP разово
+Alerted.SYNDICATE_HEAL_AMOUNT = 0.20
 
 Alerted.BOSS_SUPERARMOR_STACKS = 3
 Alerted.BOSS_REGEN_THRESHOLD = 0.30
-Alerted.BOSS_REGEN_AMOUNT = 0.01 -- +1% HP
+Alerted.BOSS_REGEN_AMOUNT = 0.01
 Alerted.BOSS_REGEN_INTERVAL_SEC = 3.0
 
--- Проверить, встревожена ли локация
+local perks_registered = false
+
 function Alerted.is_alerted(state, territory_id)
     if not territory_id or not state.alerted_territories then
         return false
@@ -32,7 +30,6 @@ function Alerted.is_alerted(state, territory_id)
     return false
 end
 
--- Встревожить случайную открытую локацию после поражения от синдикатов
 function Alerted.alert_random(state, open_ids, rng_next)
     state.alerted_territories = state.alerted_territories or {}
     local candidates = {}
@@ -50,7 +47,6 @@ function Alerted.alert_random(state, open_ids, rng_next)
     return picked
 end
 
--- Снять тревогу при победе
 function Alerted.clear(state, territory_id)
     if not state.alerted_territories then
         return false
@@ -68,7 +64,6 @@ function Alerted.clear(state, territory_id)
     return removed
 end
 
--- Полный сброс забега при поражении на встревоженной территории (арсенал, валюты, уровни, токены сохраняются)
 function Alerted.reset_run(state)
     state.stage_index = 1
     state.syndicate_index = 1
@@ -85,13 +80,15 @@ function Alerted.reset_run(state)
     state.player_hp_pct = 100
 end
 
--- Регистрация перков для движка Project Eclipse (вызывать один раз при инициализации в main.lua)
 function Alerted.register_perks()
+    if perks_registered then
+        return
+    end
     if not sf2 or not sf2.perks or not sf2.perks.register then
         return
     end
+    perks_registered = true
 
-    -- Синдикат: разовое восстановление 20% HP при падении до 50% HP
     sf2.perks.register({
         id = "woa_alerted_syndicate_heal",
         display_name = "Тревога: Резерв",
@@ -113,7 +110,6 @@ function Alerted.register_perks()
         },
     })
 
-    -- Босс: 3 стака суперброни на старте раунда + 1% HP каждые 3 сек при HP <= 30%
     sf2.perks.register({
         id = "woa_alerted_boss",
         display_name = "Тревога: Протокол Босса",
