@@ -1,0 +1,11 @@
+schema = 1
+id = "freelancer_foundation"
+name = "Shadow Fight 2: World of Assassination"
+version = "1.0.0"
+authors = ["Freelancer Mod Team"]
+entrypoint = "scripts/main.lua"
+save_binding = "none"
+
+[[dependencies]]
+id = "core"
+version = "2.0.0"
