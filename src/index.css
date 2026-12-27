@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --fl-bg: #070b0c;
+    --fl-panel: rgba(6, 11, 12, 0.9);
+    --fl-panel-soft: rgba(10, 18, 19, 0.72);
+    --fl-glass: #1fa88e;
+    --fl-teal: #5ff0d0;
+    --fl-teal-dim: #2c8f7c;
+    --fl-red: #d7202c;
+    --fl-red-dim: #5a1418;
+    --fl-red-text: #ff4a55;
+    --fl-white: #f4f7f7;
+    --fl-muted: #a9b8b6;
+    --fl-dim: #63726f;
+    --fl-prestige: #b58cff;
+    --fl-paper: #eceef0;
+    --fl-ink: #141518;
+    --fl-ink-soft: #5c6068;
+    --fl-ink-red: #b01e26;
+    --fl-navy: rgba(10, 20, 34, 0.95);
+    --fl-gold: #e9b24a;
+    --fl-gold-dim: #8a6a2c;
+    --fl-market-panel: rgba(14, 10, 20, 0.88);
+    --fl-market-tile: rgba(21, 15, 30, 0.9);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #070b0c;
+    color: #f4f7f7;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom slim scrollbars matching bunker aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(6, 11, 12, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(95, 240, 208, 0.28);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(95, 240, 208, 0.5);
+}
+
+@keyframes fl-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fl-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fl-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fl-pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes fl-hit-flash {
+  0% {
+    transform: scale(1.38);
+    filter: brightness(2.2);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes fl-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(7px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.anim-fade-up {
+  animation: fl-fade-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-fade-in {
+  animation: fl-fade-in 0.25s ease-out both;
+}
+
+.anim-zoom-in {
+  animation: fl-zoom-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-pulse-ring {
+  animation: fl-pulse-ring 1.8s ease-out infinite;
+}
+
+.anim-shake {
+  animation: fl-shake 0.32s ease-out both;
+}
+
+.no-anim .anim-fade-up,
+.no-anim .anim-fade-in,
+.no-anim .anim-zoom-in,
+.no-anim .anim-shake {
+  animation: none !important;
+}

@@ -1,0 +1,704 @@
+Eclipse performance report (format 6)
+Created: 2026-12-27 14:56:39
+Game version: 1.2.5  Unity 6000.6.0f1
+OS: Windows 10  (10.0.19045) 64bit
+CPU: Intel(R) Core(TM) i5-7500 CPU @ 3.40GHz (4 threads, 3408 MHz)
+RAM: 16324 MB
+Memory at report: Unity allocated 378.6 MB, reserved 542.6 MB; managed used 367.3 MB, reserved 462.8 MB
+Process memory counters unavailable on this runtime.
+GPU: NVIDIA GeForce RTX 3050 (Direct3D11, 6002 MB, Direct3D 11.0 [level 11.1])
+Display: 1920x1080 ExclusiveFullScreen @ 60 Hz
+Settings: vsync 1, target FPS -1, frame limit 0, interpolation False, motion blur True, MSAA 8, quality Fastest
+Frame timing stats: on   GC counter: thread allocations
+Scene: Dojo (in fight)
+Session: 23 s measured
+
+Current window (last 300 frames, loading excluded):
+FPS 60   16.66 ms
+1% low 60 FPS   worst 20.3 ms
+CPU main 3.76  render 0.92  GPU 15.94 ms
+Render scale 100%: CPU 0.22 ms (motion vectors 0.19, upscale 0.03)
+Enemy AI 0.00 / max 0.00   fight sim 0.35 / max 3.78 ms
+Sim ticks/frame 1.00
+GC 34 collections   heap 367 MB
+Spikes 7 (+20 loading)   last 33 ms: GPU
+All fights: 39 FPS avg, 1% low 20 FPS
+Lua: 210 timed calls, 2 failures
+de128/scripts/main.lua self 95.178 ms
+freelancer_foundation/scripts/main.lua self 54.172 ms
+
+Render scale 100%, FSR 3 off, motion blur on (main thread; settings now, costs as measured):
+  current window (300 frames): total 0.222 ms/frame = motion vectors 0.192 + upscale 0.031
+    motion vectors: renderer refresh 0.010, scene walk 0.089, fighter vertices and limbs 0.055, draw commands 0.039
+    last frame: 47 visible renderers walked, 26 draws recorded
+  all fights this session (309 frames): total 0.221 ms/frame = motion vectors 0.190 + upscale 0.031
+    motion vectors: renderer refresh 0.009, scene walk 0.089, fighter vertices and limbs 0.053, draw commands 0.038
+
+Main thread in fights by system (all fights this session, 309 frames; average frame 25.455 ms):
+  Frame phases, slowest first (in sequence; together 17.417 ms/frame, the whole player loop):
+  (between phases) is time outside the player loop, in the editor mostly its own work; TimeUpdate.WaitForLastPresentationAndUpdateTime is waiting for the frame cap, v-sync or the GPU.
+    TimeUpdate.WaitForLastPresentationAndUpdateTime  13.381 ms
+    PostLateUpdate.FinishFrameRendering  1.664 ms
+    PreLateUpdate.ScriptRunBehaviourLateUpdate  0.678 ms
+    Update.ScriptRunBehaviourUpdate  0.540 ms
+    FixedUpdate.ScriptRunBehaviourFixedUpdate  0.385 ms
+    PostLateUpdate.UpdateAllRenderers  0.158 ms
+    (between phases)  0.148 ms
+    PreLateUpdate.ParticleSystemBeginUpdateAll  0.130 ms
+    PostLateUpdate.UpdateAudio  0.038 ms
+    PostLateUpdate.PlayerUpdateCanvases  0.030 ms
+    PreUpdate.NewInputUpdate  0.022 ms
+    PostLateUpdate.ParticleSystemEndUpdateAll  0.021 ms
+  Game systems, slowest first (inclusive: a system may contain another):
+    fight_tick  0.365 ms, 1.1 calls/frame
+    spectacle  0.364 ms, 2 calls/frame
+    living_ink  0.144 ms, 1 calls/frame
+    fighter_bodies  0.126 ms, 4.3 calls/frame
+    real_light  0.120 ms, 1 calls/frame
+    stage_atmosphere  0.114 ms, 1 calls/frame
+    weapon_trails  0.105 ms, 2 calls/frame
+    screen_effects  0.099 ms, 1 calls/frame
+    fighter_masks  0.071 ms, 2 calls/frame
+    fighter_particles  0.051 ms, 2 calls/frame
+    rim_light  0.038 ms, 99 calls/frame
+    visual_switches  0.030 ms, 1 calls/frame
+    light_wrap  0.027 ms, 1 calls/frame
+    lua_callbacks  0.026 ms, 0.2 calls/frame
+    screen_overlays  0.005 ms, 1 calls/frame
+    fighter_lights  0.004 ms, 2 calls/frame
+    fighter_presentation  0.003 ms, 2 calls/frame
+    enemy_ai  0.001 ms, 2.2 calls/frame
+    interpolation  0.000 ms, 1 calls/frame
+
+Active mod session (resolved load order):
+Luau 0.749 | active 3 | diagnostics 0
++ chiaroscuro2 1.2.0
++ de128 0.90.0
++ freelancer_foundation 1.0.0
+! Error STATE003 [freelancer_foundation]: Saved state schema 8 is newer than supported schema 6. State was left untouched.
+Lua callback diagnostics (session totals; timing only while overlay is on)
+Recording: True; timed calls: 210; failures: 2; budget exceeded: 0; depth overflow: 0; statistics overflow: 0
+Inclusive time includes nested callbacks and host operations; self time subtracts measured nested callbacks.
+Timings are wall-clock observations, not instruction counts or deterministic simulation data.
+owner | callback | timed_calls | failures | budget_exceeded | total_ms | self_ms | max_ms
+de128 | scripts/main.lua | 1 | 0 | 0 | 276.993 | 95.178 | 276.993
+freelancer_foundation | scripts/main.lua | 1 | 0 | 0 | 64.343 | 54.172 | 64.343
+de128 | require:content.shop | 1 | 0 | 0 | 20.199 | 20.199 | 20.199
+chiaroscuro2 | scripts/main.lua | 1 | 0 | 0 | 34.002 | 18.550 | 34.002
+de128 | require:content.underworld_seals | 1 | 0 | 0 | 25.162 | 17.835 | 25.162
+de128 | require:content.underworld | 1 | 0 | 0 | 49.097 | 16.958 | 49.097
+chiaroscuro2 | require:se_stages | 1 | 0 | 0 | 15.452 | 15.452 | 15.452
+de128 | require:content.ascension | 1 | 0 | 0 | 14.420 | 14.135 | 14.420
+de128 | require:content.stages_2026_11 | 1 | 0 | 0 | 12.452 | 12.452 | 12.452
+de128 | require:content.call_to_arms_actors | 1 | 0 | 0 | 11.996 | 11.996 | 11.996
+de128 | require:content.menu_art | 1 | 0 | 0 | 7.890 | 7.890 | 7.890
+de128 | require:content.boss_abilities | 1 | 0 | 0 | 26.371 | 7.211 | 26.371
+de128 | require:content.forge | 1 | 0 | 0 | 37.354 | 6.791 | 37.354
+de128 | require:content.underworld_meta | 1 | 0 | 0 | 5.105 | 5.105 | 5.105
+de128 | require:content.underworld_text | 1 | 0 | 0 | 4.486 | 4.486 | 4.486
+de128 | require:content.specials | 1 | 0 | 0 | 19.160 | 3.832 | 19.160
+freelancer_foundation | require:contract_flow | 1 | 0 | 0 | 5.141 | 3.815 | 5.141
+freelancer_foundation | freelancer_foundation:story/dojo_button | 1 | 1 | 0 | 3.749 | 3.749 | 3.749
+de128 | require:content.restored_weapons | 1 | 0 | 0 | 6.282 | 3.346 | 6.282
+de128 | require:content.combat_perks | 1 | 0 | 0 | 2.880 | 2.880 | 2.880
+de128 | require:content.set_chests | 1 | 0 | 0 | 2.936 | 2.821 | 2.936
+de128 | require:content.restored_equipment | 1 | 0 | 0 | 2.646 | 2.646 | 2.646
+freelancer_foundation | require:inventory_poc | 1 | 0 | 0 | 4.844 | 2.505 | 4.844
+chiaroscuro2 | chiaroscuro2:fx/on_frame | 48 | 0 | 0 | 2.476 | 2.476 | 0.425
+de128 | require:content.underworld_elixirs | 1 | 0 | 0 | 2.063 | 2.063 | 2.063
+de128 | require:content.underworld_story | 1 | 0 | 0 | 2.038 | 2.018 | 2.038
+de128 | require:content.ability_magics | 1 | 0 | 0 | 1.838 | 1.838 | 1.838
+de128 | require:content.stone_fetters | 1 | 0 | 0 | 1.722 | 1.722 | 1.722
+freelancer_foundation | freelancer_foundation:story/scene_enter | 1 | 1 | 0 | 1.722 | 1.722 | 1.722
+de128 | require:content.wasp_fly | 1 | 0 | 0 | 1.705 | 1.705 | 1.705
+de128 | require:content.ranged_recharge | 1 | 0 | 0 | 1.641 | 1.641 | 1.641
+de128 | require:content.lightning_chain | 1 | 0 | 0 | 1.411 | 1.411 | 1.411
+de128 | require:content.searing_luminary | 1 | 0 | 0 | 1.398 | 1.398 | 1.398
+de128 | require:content.hermit_storm | 1 | 0 | 0 | 1.330 | 1.330 | 1.330
+freelancer_foundation | require:lang | 1 | 0 | 0 | 1.363 | 1.329 | 1.363
+de128 | require:content.titan_reward_equipment | 1 | 0 | 0 | 1.316 | 1.316 | 1.316
+de128 | de128:story/session | 3 | 0 | 0 | 1.262 | 1.262 | 0.967
+de128 | require:content.raid_boss_abilities | 1 | 0 | 0 | 1.130 | 1.130 | 1.130
+de128 | require:content.special_assistants | 1 | 0 | 0 | 13.124 | 1.119 | 13.124
+freelancer_foundation | require:enemies | 1 | 0 | 0 | 1.170 | 1.115 | 1.170
+de128 | require:content.sphere1 | 1 | 0 | 0 | 1.080 | 1.080 | 1.080
+de128 | require:content.revival_heal | 1 | 0 | 0 | 1.062 | 1.062 | 1.062
+freelancer_foundation | require:weapon_catalog | 1 | 0 | 0 | 2.332 | 0.969 | 2.332
+de128 | require:content.sphere2 | 1 | 0 | 0 | 0.966 | 0.966 | 0.966
+de128 | require:content.widow_teleportation | 1 | 0 | 0 | 0.809 | 0.809 | 0.809
+de128 | require:content.blackness_grasp | 1 | 0 | 0 | 0.800 | 0.800 | 0.800
+de128 | require:content.sensei_boss_opponents | 1 | 0 | 0 | 0.851 | 0.769 | 0.851
+de128 | require:content.gatekeeper_power_field | 1 | 0 | 0 | 0.743 | 0.743 | 0.743
+de128 | require:content.butcher_earthquake | 1 | 0 | 0 | 0.739 | 0.739 | 0.739
+de128 | require:content.sensei_entry | 1 | 0 | 0 | 0.973 | 0.699 | 0.973
+de128 | require:content.difficulty | 1 | 0 | 0 | 0.681 | 0.678 | 0.681
+de128 | require:content.special_lightning_chain | 1 | 0 | 0 | 2.084 | 0.673 | 2.084
+de128 | require:content.se_locations | 1 | 0 | 0 | 0.619 | 0.619 | 0.619
+de128 | require:content.war_whirl | 1 | 0 | 0 | 0.607 | 0.607 | 0.607
+de128 | require:content.progression | 1 | 0 | 0 | 3.483 | 0.602 | 3.483
+de128 | require:content.sensei_notifications | 1 | 0 | 0 | 0.616 | 0.582 | 0.616
+de128 | require:content.combo_sphere3 | 1 | 0 | 0 | 0.557 | 0.557 | 0.557
+de128 | require:content.underworld_data | 1 | 0 | 0 | 0.545 | 0.545 | 0.545
+de128 | require:content.sphere3 | 1 | 0 | 0 | 0.482 | 0.482 | 0.482
+de128 | require:content.hex_shield | 1 | 0 | 0 | 0.474 | 0.474 | 0.474
+de128 | require:content.shocking_strike | 1 | 0 | 0 | 0.462 | 0.462 | 0.462
+de128 | require:content.forge_choice | 1 | 0 | 0 | 0.445 | 0.445 | 0.445
+de128 | require:content.campaign_music | 1 | 0 | 0 | 0.443 | 0.443 | 0.443
+de128 | require:content.dandy_lightning_chain | 1 | 0 | 0 | 0.417 | 0.417 | 0.417
+de128 | require:content.dojo_changer | 1 | 0 | 0 | 0.408 | 0.408 | 0.408
+de128 | require:content.underworld_equipment | 1 | 0 | 0 | 0.386 | 0.386 | 0.386
+de128 | require:content.equipment | 1 | 0 | 0 | 0.385 | 0.385 | 0.385
+de128 | require:content.rewards | 1 | 0 | 0 | 0.384 | 0.384 | 0.384
+de128 | require:content.sensei_victory | 1 | 0 | 0 | 0.478 | 0.349 | 0.478
+de128 | require:content.se_music | 1 | 0 | 0 | 0.346 | 0.346 | 0.346
+de128 | require:content.signature_weapon | 1 | 0 | 0 | 0.333 | 0.333 | 0.333
+de128 | require:content.cronos_power_field | 1 | 0 | 0 | 0.326 | 0.326 | 0.326
+de128 | require:content.mythical_meters | 1 | 0 | 0 | 0.313 | 0.313 | 0.313
+de128 | require:content.ascension_rules | 1 | 0 | 0 | 0.285 | 0.285 | 0.285
+de128 | require:content.unarmed_moves | 1 | 0 | 0 | 0.277 | 0.277 | 0.277
+de128 | require:content.challengers | 1 | 0 | 0 | 0.429 | 0.275 | 0.429
+de128 | require:content.sensei_entry_text | 1 | 0 | 0 | 0.263 | 0.263 | 0.263
+de128 | require:content.shared_moves | 1 | 0 | 0 | 0.249 | 0.249 | 0.249
+de128 | require:content.lightning_chain_cast | 1 | 0 | 0 | 0.205 | 0.205 | 0.205
+de128 | require:content.sensei_defeat | 1 | 0 | 0 | 0.220 | 0.183 | 0.220
+de128 | require:content.battle_previews | 1 | 0 | 0 | 0.167 | 0.167 | 0.167
+de128 | require:content.underworld_seal_rules | 1 | 0 | 0 | 0.159 | 0.159 | 0.159
+de128 | require:content.challenger_text | 1 | 0 | 0 | 0.154 | 0.154 | 0.154
+de128 | require:content.mind_throw | 1 | 0 | 0 | 0.147 | 0.147 | 0.147
+de128 | require:content.old_knife_sounds | 1 | 0 | 0 | 0.133 | 0.133 | 0.133
+de128 | require:content.sensei_victory_text | 1 | 0 | 0 | 0.129 | 0.129 | 0.129
+de128 | require:content.avatar_changer | 1 | 0 | 0 | 0.124 | 0.124 | 0.124
+de128 | require:content.rifle_musket | 1 | 0 | 0 | 0.120 | 0.120 | 0.120
+de128 | require:content.shadow_cloak | 1 | 0 | 0 | 0.115 | 0.115 | 0.115
+de128 | require:content.shop_data | 1 | 0 | 0 | 0.106 | 0.106 | 0.106
+de128 | require:content.combat_equipment | 1 | 0 | 0 | 0.100 | 0.100 | 0.100
+freelancer_foundation | require:ui_hub | 1 | 0 | 0 | 0.099 | 0.099 | 0.099
+de128 | require:content.map_positions | 1 | 0 | 0 | 0.083 | 0.083 | 0.083
+de128 | require:content.sensei_act_one_opponents | 1 | 0 | 0 | 0.075 | 0.075 | 0.075
+freelancer_foundation | require:contract_packs | 1 | 0 | 0 | 0.070 | 0.070 | 0.070
+de128 | require:content.sensei_fight_rules | 1 | 0 | 0 | 0.067 | 0.067 | 0.067
+de128 | require:content.timers | 1 | 0 | 0 | 0.061 | 0.061 | 0.061
+de128 | require:content.chinese_swords | 1 | 0 | 0 | 0.056 | 0.056 | 0.056
+freelancer_foundation | require:quests | 1 | 0 | 0 | 0.056 | 0.056 | 0.056
+freelancer_foundation | require:vouchers | 1 | 0 | 0 | 0.055 | 0.055 | 0.055
+de128 | require:content.sensei_guard_opponents | 1 | 0 | 0 | 0.052 | 0.052 | 0.052
+de128 | require:content.special_power_field | 1 | 0 | 0 | 0.047 | 0.047 | 0.047
+de128 | require:content.services | 1 | 0 | 0 | 0.039 | 0.039 | 0.039
+freelancer_foundation | freelancer_foundation:story/session | 1 | 0 | 0 | 0.037 | 0.037 | 0.037
+de128 | require:content.sensei_defeat_text | 1 | 0 | 0 | 0.037 | 0.037 | 0.037
+de128 | de128:on_prepare | 1 | 0 | 0 | 0.034 | 0.034 | 0.034
+freelancer_foundation | require:lang_en | 1 | 0 | 0 | 0.034 | 0.034 | 0.034
+de128 | require:content.time_shift | 1 | 0 | 0 | 0.030 | 0.030 | 0.030
+de128 | require:content.sensei_battle_text | 1 | 0 | 0 | 0.029 | 0.029 | 0.029
+de128 | de128:story/dojo_button | 6 | 0 | 0 | 0.028 | 0.028 | 0.005
+freelancer_foundation | require:health_bars | 1 | 0 | 0 | 0.026 | 0.026 | 0.026
+de128 | require:content.sensei_notification_text | 1 | 0 | 0 | 0.025 | 0.025 | 0.025
+de128 | require:content.boss_looks | 1 | 0 | 0 | 0.024 | 0.024 | 0.024
+de128 | require:content.special_teleportation | 1 | 0 | 0 | 0.024 | 0.024 | 0.024
+de128 | require:content.sensei_rewards | 1 | 0 | 0 | 0.021 | 0.021 | 0.021
+de128 | require:content.underworld_story_data | 1 | 0 | 0 | 0.020 | 0.020 | 0.020
+de128 | require:content.weapon_lab | 1 | 0 | 0 | 0.018 | 0.018 | 0.018
+de128 | de128:story/scene_enter | 7 | 0 | 0 | 0.017 | 0.017 | 0.006
+de128 | require:content.special_wasp_fly | 1 | 0 | 0 | 0.017 | 0.017 | 0.017
+freelancer_foundation | require:black_market | 1 | 0 | 0 | 0.017 | 0.017 | 0.017
+freelancer_foundation | require:music | 1 | 0 | 0 | 0.017 | 0.017 | 0.017
+freelancer_foundation | require:foundation | 1 | 0 | 0 | 0.015 | 0.015 | 0.015
+freelancer_foundation | require:territories | 1 | 0 | 0 | 0.014 | 0.014 | 0.014
+de128 | require:content.sensei_entry_data | 1 | 0 | 0 | 0.012 | 0.012 | 0.012
+freelancer_foundation | require:battles | 1 | 0 | 0 | 0.012 | 0.012 | 0.012
+de128 | require:content.text | 1 | 0 | 0 | 0.011 | 0.011 | 0.011
+freelancer_foundation | require:fight_hud | 1 | 0 | 0 | 0.010 | 0.010 | 0.010
+de128 | require:content.special_earthquake | 1 | 0 | 0 | 0.010 | 0.010 | 0.010
+de128 | require:content.ability_recharge | 1 | 0 | 0 | 0.009 | 0.009 | 0.009
+de128 | require:content.shop_groups | 1 | 0 | 0 | 0.009 | 0.009 | 0.009
+de128 | require:content.special_rat_wave | 1 | 0 | 0 | 0.009 | 0.009 | 0.009
+de128 | require:content.sensei_raid_charge_state | 1 | 0 | 0 | 0.009 | 0.009 | 0.009
+de128 | require:content.special_war_whirl | 1 | 0 | 0 | 0.008 | 0.008 | 0.008
+de128 | require:content.underworld_revisions | 1 | 0 | 0 | 0.008 | 0.008 | 0.008
+freelancer_foundation | require:rng | 1 | 0 | 0 | 0.008 | 0.008 | 0.008
+de128 | require:content.sensei_art | 1 | 0 | 0 | 0.007 | 0.007 | 0.007
+freelancer_foundation | require:theme | 1 | 0 | 0 | 0.007 | 0.007 | 0.007
+de128 | require:content.sensei_state | 1 | 0 | 0 | 0.006 | 0.006 | 0.006
+de128 | require:content.sensei_victory_data | 1 | 0 | 0 | 0.006 | 0.006 | 0.006
+de128 | require:content.sensei_battles | 1 | 0 | 0 | 0.006 | 0.006 | 0.006
+de128 | require:content.sensei_encounters | 1 | 0 | 0 | 0.005 | 0.005 | 0.005
+de128 | require:content.sensei_progression | 1 | 0 | 0 | 0.005 | 0.005 | 0.005
+de128 | require:content.sensei_raid_charge | 1 | 0 | 0 | 0.005 | 0.005 | 0.005
+de128 | require:content.sensei_dialog | 1 | 0 | 0 | 0.005 | 0.005 | 0.005
+de128 | require:content.sensei_map | 1 | 0 | 0 | 0.005 | 0.005 | 0.005
+de128 | require:content.sensei_guard_templates | 1 | 0 | 0 | 0.004 | 0.004 | 0.004
+de128 | require:content.special_hermit_storm | 1 | 0 | 0 | 0.003 | 0.003 | 0.003
+de128 | require:content.sensei_story | 1 | 0 | 0 | 0.003 | 0.003 | 0.003
+de128 | require:content.sensei_balance | 1 | 0 | 0 | 0.003 | 0.003 | 0.003
+de128 | require:content.sensei_dependencies | 1 | 0 | 0 | 0.003 | 0.003 | 0.003
+Recent timed calls (oldest first; parents may already have left this bounded history):
+#84 parent=3 depth=1 at_ms=651.162 de128 require:content.sensei_raid_charge_state total_ms=0.009 self_ms=0.009 forced_yields=0 OK
+#85 parent=3 depth=1 at_ms=651.879 de128 require:content.sensei_entry_data total_ms=0.012 self_ms=0.012 forced_yields=0 OK
+#86 parent=3 depth=1 at_ms=652.328 de128 require:content.sensei_victory_data total_ms=0.006 self_ms=0.006 forced_yields=0 OK
+#87 parent=3 depth=1 at_ms=652.563 de128 require:content.sensei_raid_charge total_ms=0.005 self_ms=0.005 forced_yields=0 OK
+#88 parent=3 depth=1 at_ms=652.885 de128 require:content.sensei_encounters total_ms=0.005 self_ms=0.005 forced_yields=0 OK
+#89 parent=3 depth=1 at_ms=653.148 de128 require:content.sensei_rewards total_ms=0.021 self_ms=0.021 forced_yields=0 OK
+#90 parent=3 depth=1 at_ms=653.544 de128 require:content.sensei_fight_rules total_ms=0.067 self_ms=0.067 forced_yields=0 OK
+#91 parent=3 depth=1 at_ms=653.928 de128 require:content.sensei_battles total_ms=0.006 self_ms=0.006 forced_yields=0 OK
+#92 parent=3 depth=1 at_ms=654.161 de128 require:content.sensei_battle_text total_ms=0.029 self_ms=0.029 forced_yields=0 OK
+#94 parent=93 depth=2 at_ms=661.162 de128 require:content.sensei_entry_text total_ms=0.263 self_ms=0.263 forced_yields=0 OK
+#95 parent=93 depth=2 at_ms=661.419 de128 require:content.sensei_state total_ms=0.006 self_ms=0.006 forced_yields=0 OK
+#96 parent=93 depth=2 at_ms=661.634 de128 require:content.sensei_dialog total_ms=0.005 self_ms=0.005 forced_yields=0 OK
+#93 parent=3 depth=1 at_ms=661.636 de128 require:content.sensei_entry total_ms=0.973 self_ms=0.699 forced_yields=0 OK
+#98 parent=97 depth=2 at_ms=662.663 de128 require:content.sensei_victory_text total_ms=0.129 self_ms=0.129 forced_yields=0 OK
+#97 parent=3 depth=1 at_ms=662.668 de128 require:content.sensei_victory total_ms=0.478 self_ms=0.349 forced_yields=0 OK
+#100 parent=99 depth=2 at_ms=663.270 de128 require:content.sensei_defeat_text total_ms=0.037 self_ms=0.037 forced_yields=0 OK
+#99 parent=3 depth=1 at_ms=663.274 de128 require:content.sensei_defeat total_ms=0.220 self_ms=0.183 forced_yields=0 OK
+#102 parent=101 depth=2 at_ms=663.846 de128 require:content.sensei_progression total_ms=0.005 self_ms=0.005 forced_yields=0 OK
+#103 parent=101 depth=2 at_ms=664.049 de128 require:content.sensei_map total_ms=0.005 self_ms=0.005 forced_yields=0 OK
+#104 parent=101 depth=2 at_ms=664.245 de128 require:content.sensei_notification_text total_ms=0.025 self_ms=0.025 forced_yields=0 OK
+#101 parent=3 depth=1 at_ms=664.249 de128 require:content.sensei_notifications total_ms=0.616 self_ms=0.582 forced_yields=0 OK
+#106 parent=105 depth=2 at_ms=665.989 de128 require:content.underworld_revisions total_ms=0.008 self_ms=0.008 forced_yields=0 OK
+#107 parent=105 depth=2 at_ms=678.070 de128 require:content.underworld_data total_ms=0.545 self_ms=0.545 forced_yields=0 OK
+#108 parent=105 depth=2 at_ms=683.261 de128 require:content.underworld_text total_ms=4.486 self_ms=4.486 forced_yields=0 OK
+#109 parent=105 depth=2 at_ms=685.135 de128 require:content.raid_boss_abilities total_ms=1.130 self_ms=1.130 forced_yields=0 OK
+#110 parent=105 depth=2 at_ms=686.485 de128 require:content.widow_teleportation total_ms=0.809 self_ms=0.809 forced_yields=0 OK
+#112 parent=111 depth=3 at_ms=691.774 de128 require:content.underworld_elixirs total_ms=2.063 self_ms=2.063 forced_yields=0 OK
+#113 parent=111 depth=3 at_ms=693.429 de128 require:content.underworld_seal_rules total_ms=0.159 self_ms=0.159 forced_yields=0 OK
+#114 parent=111 depth=3 at_ms=699.442 de128 require:content.underworld_meta total_ms=5.105 self_ms=5.105 forced_yields=0 OK
+#111 parent=105 depth=2 at_ms=714.482 de128 require:content.underworld_seals total_ms=25.162 self_ms=17.835 forced_yields=0 OK
+#105 parent=3 depth=1 at_ms=714.493 de128 require:content.underworld total_ms=49.097 self_ms=16.958 forced_yields=0 OK
+#116 parent=115 depth=2 at_ms=764.199 de128 require:content.underworld_story_data total_ms=0.020 self_ms=0.020 forced_yields=0 OK
+#115 parent=3 depth=1 at_ms=764.302 de128 require:content.underworld_story total_ms=2.038 self_ms=2.018 forced_yields=0 OK
+#117 parent=3 depth=1 at_ms=771.589 de128 require:content.boss_looks total_ms=0.024 self_ms=0.024 forced_yields=0 OK
+#119 parent=118 depth=2 at_ms=774.013 de128 require:content.challenger_text total_ms=0.154 self_ms=0.154 forced_yields=0 OK
+#118 parent=3 depth=1 at_ms=774.020 de128 require:content.challengers total_ms=0.429 self_ms=0.275 forced_yields=0 OK
+#120 parent=3 depth=1 at_ms=777.639 de128 require:content.forge_choice total_ms=0.445 self_ms=0.445 forced_yields=0 OK
+#122 parent=121 depth=2 at_ms=780.289 de128 require:content.ascension_rules total_ms=0.285 self_ms=0.285 forced_yields=0 OK
+#121 parent=3 depth=1 at_ms=793.920 de128 require:content.ascension total_ms=14.420 self_ms=14.135 forced_yields=0 OK
+#3 parent=0 depth=0 at_ms=794.608 de128 scripts/main.lua total_ms=276.993 self_ms=95.178 forced_yields=3 OK
+#124 parent=123 depth=1 at_ms=805.740 freelancer_foundation require:foundation total_ms=0.015 self_ms=0.015 forced_yields=0 OK
+#128 parent=127 depth=4 at_ms=810.742 freelancer_foundation require:lang_en total_ms=0.034 self_ms=0.034 forced_yields=0 OK
+#127 parent=126 depth=3 at_ms=810.748 freelancer_foundation require:lang total_ms=1.363 self_ms=1.329 forced_yields=0 OK
+#126 parent=125 depth=2 at_ms=811.003 freelancer_foundation require:weapon_catalog total_ms=2.332 self_ms=0.969 forced_yields=0 OK
+#129 parent=125 depth=2 at_ms=811.384 freelancer_foundation require:rng total_ms=0.008 self_ms=0.008 forced_yields=0 OK
+#125 parent=123 depth=1 at_ms=811.389 freelancer_foundation require:inventory_poc total_ms=4.844 self_ms=2.505 forced_yields=0 OK
+#131 parent=130 depth=2 at_ms=813.273 freelancer_foundation require:contract_packs total_ms=0.070 self_ms=0.070 forced_yields=0 OK
+#132 parent=130 depth=2 at_ms=813.665 freelancer_foundation require:territories total_ms=0.014 self_ms=0.014 forced_yields=0 OK
+#133 parent=130 depth=2 at_ms=814.700 freelancer_foundation require:quests total_ms=0.056 self_ms=0.056 forced_yields=0 OK
+#135 parent=134 depth=3 at_ms=816.510 freelancer_foundation require:vouchers total_ms=0.055 self_ms=0.055 forced_yields=0 OK
+#134 parent=130 depth=2 at_ms=816.891 freelancer_foundation require:enemies total_ms=1.170 self_ms=1.115 forced_yields=0 OK
+#136 parent=130 depth=2 at_ms=817.736 freelancer_foundation require:black_market total_ms=0.017 self_ms=0.017 forced_yields=0 OK
+#130 parent=123 depth=1 at_ms=817.743 freelancer_foundation require:contract_flow total_ms=5.141 self_ms=3.815 forced_yields=0 OK
+#137 parent=123 depth=1 at_ms=818.943 freelancer_foundation require:battles total_ms=0.012 self_ms=0.012 forced_yields=0 OK
+#138 parent=123 depth=1 at_ms=819.735 freelancer_foundation require:theme total_ms=0.007 self_ms=0.007 forced_yields=0 OK
+#139 parent=123 depth=1 at_ms=827.654 freelancer_foundation require:ui_hub total_ms=0.099 self_ms=0.099 forced_yields=0 OK
+#140 parent=123 depth=1 at_ms=828.284 freelancer_foundation require:fight_hud total_ms=0.010 self_ms=0.010 forced_yields=0 OK
+#141 parent=123 depth=1 at_ms=828.867 freelancer_foundation require:health_bars total_ms=0.026 self_ms=0.026 forced_yields=0 OK
+#142 parent=123 depth=1 at_ms=829.475 freelancer_foundation require:music total_ms=0.017 self_ms=0.017 forced_yields=0 OK
+#123 parent=0 depth=0 at_ms=869.050 freelancer_foundation scripts/main.lua total_ms=64.343 self_ms=54.172 forced_yields=0 OK
+#143 parent=0 depth=0 at_ms=7886.972 de128 de128:story/session total_ms=0.273 self_ms=0.273 forced_yields=0 OK
+#144 parent=0 depth=0 at_ms=7887.954 de128 de128:story/session total_ms=0.967 self_ms=0.967 forced_yields=0 OK
+#145 parent=0 depth=0 at_ms=7887.985 de128 de128:story/session total_ms=0.022 self_ms=0.022 forced_yields=0 OK
+#146 parent=0 depth=0 at_ms=7888.033 freelancer_foundation freelancer_foundation:story/session total_ms=0.037 self_ms=0.037 forced_yields=0 OK
+#147 parent=0 depth=0 at_ms=8531.590 de128 de128:on_prepare total_ms=0.034 self_ms=0.034 forced_yields=0 OK
+#148 parent=0 depth=0 at_ms=10461.955 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.425 self_ms=0.425 forced_yields=0 OK
+#149 parent=0 depth=0 at_ms=10896.530 de128 de128:story/scene_enter total_ms=0.006 self_ms=0.006 forced_yields=0 OK
+#150 parent=0 depth=0 at_ms=10896.541 de128 de128:story/scene_enter total_ms=0.003 self_ms=0.003 forced_yields=0 OK
+#151 parent=0 depth=0 at_ms=10896.547 de128 de128:story/scene_enter total_ms=0.002 self_ms=0.002 forced_yields=0 OK
+#152 parent=0 depth=0 at_ms=10896.552 de128 de128:story/scene_enter total_ms=0.002 self_ms=0.002 forced_yields=0 OK
+#153 parent=0 depth=0 at_ms=10896.558 de128 de128:story/scene_enter total_ms=0.001 self_ms=0.001 forced_yields=0 OK
+#154 parent=0 depth=0 at_ms=10896.575 de128 de128:story/scene_enter total_ms=0.001 self_ms=0.001 forced_yields=0 OK
+#155 parent=0 depth=0 at_ms=10896.584 de128 de128:story/scene_enter total_ms=0.003 self_ms=0.003 forced_yields=0 OK
+#156 parent=0 depth=0 at_ms=10898.319 freelancer_foundation freelancer_foundation:story/scene_enter total_ms=1.722 self_ms=1.722 forced_yields=0 ERROR scripts/main.lua:202: sf2.state.get: State for mod 'freelancer_foundation' is not bound to a loaded player save.
+#157 parent=0 depth=0 at_ms=10974.250 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.015 self_ms=0.015 forced_yields=0 OK
+#158 parent=0 depth=0 at_ms=11012.920 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.015 self_ms=0.015 forced_yields=0 OK
+#159 parent=0 depth=0 at_ms=11073.798 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.013 self_ms=0.013 forced_yields=0 OK
+#160 parent=0 depth=0 at_ms=11222.307 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.012 self_ms=0.012 forced_yields=0 OK
+#161 parent=0 depth=0 at_ms=11336.919 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.013 self_ms=0.013 forced_yields=0 OK
+#162 parent=0 depth=0 at_ms=11440.567 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.013 self_ms=0.013 forced_yields=0 OK
+#163 parent=0 depth=0 at_ms=11557.494 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.012 self_ms=0.012 forced_yields=0 OK
+#164 parent=0 depth=0 at_ms=11674.419 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.012 self_ms=0.012 forced_yields=0 OK
+#165 parent=0 depth=0 at_ms=11791.258 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.014 self_ms=0.014 forced_yields=0 OK
+#166 parent=0 depth=0 at_ms=11907.594 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.321 self_ms=0.321 forced_yields=0 OK
+#167 parent=0 depth=0 at_ms=12023.745 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.025 self_ms=0.025 forced_yields=0 OK
+#168 parent=0 depth=0 at_ms=12140.633 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.025 self_ms=0.025 forced_yields=0 OK
+#169 parent=0 depth=0 at_ms=12257.414 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.021 self_ms=0.021 forced_yields=0 OK
+#170 parent=0 depth=0 at_ms=12373.614 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.019 self_ms=0.019 forced_yields=0 OK
+#171 parent=0 depth=0 at_ms=12490.606 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.017 self_ms=0.017 forced_yields=0 OK
+#172 parent=0 depth=0 at_ms=12607.448 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.026 self_ms=0.026 forced_yields=0 OK
+#173 parent=0 depth=0 at_ms=12723.838 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.022 self_ms=0.022 forced_yields=0 OK
+#174 parent=0 depth=0 at_ms=12840.694 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.026 self_ms=0.026 forced_yields=0 OK
+#175 parent=0 depth=0 at_ms=12958.665 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.012 self_ms=0.012 forced_yields=0 OK
+#176 parent=0 depth=0 at_ms=13076.137 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.330 self_ms=0.330 forced_yields=0 OK
+#177 parent=0 depth=0 at_ms=13192.942 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.022 self_ms=0.022 forced_yields=0 OK
+#178 parent=0 depth=0 at_ms=13275.646 de128 de128:story/dojo_button total_ms=0.005 self_ms=0.005 forced_yields=0 OK
+#179 parent=0 depth=0 at_ms=13279.406 freelancer_foundation freelancer_foundation:story/dojo_button total_ms=3.749 self_ms=3.749 forced_yields=0 ERROR scripts/main.lua:202: sf2.state.get: State for mod 'freelancer_foundation' is not bound to a loaded player save.
+#180 parent=0 depth=0 at_ms=13308.559 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.021 self_ms=0.021 forced_yields=0 OK
+#181 parent=0 depth=0 at_ms=13425.503 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.014 self_ms=0.014 forced_yields=0 OK
+#182 parent=0 depth=0 at_ms=13543.619 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.013 self_ms=0.013 forced_yields=0 OK
+#183 parent=0 depth=0 at_ms=13660.156 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.019 self_ms=0.019 forced_yields=0 OK
+#184 parent=0 depth=0 at_ms=13776.825 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.016 self_ms=0.016 forced_yields=0 OK
+#185 parent=0 depth=0 at_ms=13892.526 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.012 self_ms=0.012 forced_yields=0 OK
+#186 parent=0 depth=0 at_ms=13992.309 de128 de128:story/dojo_button total_ms=0.005 self_ms=0.005 forced_yields=0 OK
+#187 parent=0 depth=0 at_ms=14009.014 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.014 self_ms=0.014 forced_yields=0 OK
+#188 parent=0 depth=0 at_ms=14126.431 de128 de128:story/dojo_button total_ms=0.004 self_ms=0.004 forced_yields=0 OK
+#189 parent=0 depth=0 at_ms=14126.902 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.037 self_ms=0.037 forced_yields=0 OK
+#190 parent=0 depth=0 at_ms=14244.568 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.329 self_ms=0.329 forced_yields=0 OK
+#191 parent=0 depth=0 at_ms=14259.956 de128 de128:story/dojo_button total_ms=0.005 self_ms=0.005 forced_yields=0 OK
+#192 parent=0 depth=0 at_ms=14359.218 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.013 self_ms=0.013 forced_yields=0 OK
+#193 parent=0 depth=0 at_ms=14375.488 de128 de128:story/dojo_button total_ms=0.005 self_ms=0.005 forced_yields=0 OK
+#194 parent=0 depth=0 at_ms=14476.732 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.021 self_ms=0.021 forced_yields=0 OK
+#195 parent=0 depth=0 at_ms=14593.730 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.013 self_ms=0.013 forced_yields=0 OK
+#196 parent=0 depth=0 at_ms=14710.035 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.013 self_ms=0.013 forced_yields=0 OK
+#197 parent=0 depth=0 at_ms=14826.760 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.025 self_ms=0.025 forced_yields=0 OK
+#198 parent=0 depth=0 at_ms=14947.467 de128 de128:story/dojo_button total_ms=0.005 self_ms=0.005 forced_yields=0 OK
+#199 parent=0 depth=0 at_ms=14947.975 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.010 self_ms=0.010 forced_yields=0 OK
+#200 parent=0 depth=0 at_ms=15043.902 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.025 self_ms=0.025 forced_yields=0 OK
+#201 parent=0 depth=0 at_ms=15160.204 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.014 self_ms=0.014 forced_yields=0 OK
+#202 parent=0 depth=0 at_ms=15275.704 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.012 self_ms=0.012 forced_yields=0 OK
+#203 parent=0 depth=0 at_ms=15393.419 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.339 self_ms=0.339 forced_yields=0 OK
+#204 parent=0 depth=0 at_ms=15509.075 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.012 self_ms=0.012 forced_yields=0 OK
+#205 parent=0 depth=0 at_ms=15626.692 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.013 self_ms=0.013 forced_yields=0 OK
+#206 parent=0 depth=0 at_ms=15742.580 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.020 self_ms=0.020 forced_yields=0 OK
+#207 parent=0 depth=0 at_ms=15859.524 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.013 self_ms=0.013 forced_yields=0 OK
+#208 parent=0 depth=0 at_ms=15975.874 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.013 self_ms=0.013 forced_yields=0 OK
+#209 parent=0 depth=0 at_ms=16092.067 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.012 self_ms=0.012 forced_yields=0 OK
+#210 parent=0 depth=0 at_ms=16208.730 chiaroscuro2 chiaroscuro2:fx/on_frame total_ms=0.025 self_ms=0.025 forced_yields=0 OK
+Recent failures (latest 2 of 2, oldest first):
+#156 parent=0 depth=0 at_ms=10898.319 freelancer_foundation freelancer_foundation:story/scene_enter total_ms=1.722 self_ms=1.722 forced_yields=0 ERROR scripts/main.lua:202: sf2.state.get: State for mod 'freelancer_foundation' is not bound to a loaded player save.
+#179 parent=0 depth=0 at_ms=13279.406 freelancer_foundation freelancer_foundation:story/dojo_button total_ms=3.749 self_ms=3.749 forced_yields=0 ERROR scripts/main.lua:202: sf2.state.get: State for mod 'freelancer_foundation' is not bound to a loaded player save.
+
+All fights this session (309 frames, loading excluded):
+  average 25.45 ms (39 FPS)
+  median 16.65 ms, 90% 16.65 ms, 99% 49.95 ms, 99.9% 100.05 ms
+  garbage 0.0 KB/frame, 0 GC frames
+  rollback saves 0.000 ms/frame, restores 0.000 ms/frame (additional to fight sim)
+
+Frame spikes (latest 27 of 27, 7 outside loading):
+time_s,frame_ms,ai_ms,fight_sim_ms,cpu_main_ms,render_thread_ms,gpu_ms,alloc_kb,gc,loading,in_fight,rollback_save_ms,rollback_restore_ms,motion_vectors_ms,upscale_ms,scene,likely_cause
+0.03,33.34,0.000,0.000,3.69,0.78,16.53,-1.0,0,1,1,0.000,0.000,0.214,0.055,GameLoader,loading
+0.52,466.74,0.000,0.000,4.03,4.22,492.35,-1.0,0,1,1,0.000,0.000,0.369,0.031,GameLoader,loading
+2.35,33.29,0.000,0.000,4.09,0.83,16.80,-1.0,0,1,1,0.000,0.000,0.344,0.029,GameLoader,loading
+5.28,66.72,0.000,0.000,4.50,0.42,16.62,-1.0,0,1,0,0.000,0.000,0.000,0.000,Loader,loading
+5.35,66.64,0.000,0.000,1.36,1.17,0.54,-1.0,1,1,1,0.000,0.000,0.000,0.000,GameLoader,loading
+8.15,2783.35,0.000,0.000,67.30,0.18,0.40,-1.0,0,1,1,0.000,0.000,0.373,0.038,GameLoader,loading
+8.22,33.37,0.000,0.000,139.61,3.55,28.37,-1.0,0,1,1,0.000,0.000,0.169,0.036,GameLoader,loading
+8.25,33.34,0.000,0.000,9.33,1.19,32.32,-1.0,0,1,1,0.000,0.000,0.257,0.025,GameLoader,loading
+8.28,33.30,0.000,0.000,6.58,0.96,36.05,-1.0,0,1,1,0.000,0.000,0.221,0.037,GameLoader,loading
+9.45,33.38,0.000,0.000,3.93,0.94,16.48,-1.0,0,1,1,0.000,0.000,0.414,0.053,GameLoader,loading
+9.58,116.58,0.000,0.000,3.69,0.95,2.69,-1.0,0,1,1,0.000,0.000,0.263,0.023,GameLoader,loading
+10.17,33.31,0.000,0.000,3.44,0.90,16.55,-1.0,1,1,1,0.000,0.000,0.195,0.039,GameLoader,loading
+10.87,683.39,0.000,0.000,3.74,0.89,8.61,-1.0,0,1,1,0.000,0.000,0.196,0.060,GameLoader,loading
+11.50,33.38,0.000,0.000,0.78,0.26,16.46,-1.0,1,1,0,0.000,0.000,0.000,0.000,GameLoader,loading
+14.02,2500.03,0.000,0.000,0.86,0.33,2.32,-1.0,1,1,0,0.000,0.000,0.000,0.000,GameLoader,loading
+14.08,66.70,0.000,0.000,2517.69,0.22,1.42,-1.0,0,1,0,0.000,0.000,0.000,0.000,GameLoader,loading
+14.15,66.61,0.000,0.000,0.85,0.20,1.33,-1.0,0,1,0,0.000,0.000,0.000,0.000,GameLoader,loading
+14.40,216.64,0.000,0.000,20.68,0.27,4.45,-1.0,0,1,0,0.000,0.000,0.000,0.000,Loader,loading
+14.57,166.72,0.000,0.000,1.91,0.99,3.94,-1.0,0,1,0,0.000,0.000,0.000,0.000,Loader,loading
+14.67,33.32,0.000,0.000,0.93,0.13,3.48,-1.0,1,1,1,0.000,0.000,0.112,0.896,Dojo,loading
+16.98,2316.73,0.001,0.807,0.67,0.07,3.70,-1.0,0,0,1,0.000,0.000,0.241,0.039,Dojo,CPU main thread (scripts / rendering setup)
+17.20,216.67,0.004,1.829,1.66,10.53,224.06,-1.0,0,0,1,0.000,0.000,0.108,0.074,Dojo,GPU
+17.32,116.67,0.002,0.919,2142.89,1.47,35.78,-1.0,0,0,1,0.000,0.000,0.188,0.038,Dojo,CPU main thread (scripts / rendering setup)
+17.37,50.00,0.002,0.653,364.64,4.33,50.40,-1.0,0,0,1,0.000,0.000,0.085,0.033,Dojo,CPU main thread (scripts / rendering setup)
+17.42,50.00,0.002,0.524,75.90,1.27,39.58,-1.0,0,0,1,0.000,0.000,0.092,0.079,Dojo,CPU main thread (scripts / rendering setup)
+17.47,49.98,0.002,0.604,6.38,1.25,41.68,-1.0,0,0,1,0.000,0.000,0.099,0.026,Dojo,GPU
+17.50,33.34,0.001,0.430,4.58,0.89,42.77,-1.0,0,0,1,0.000,0.000,0.101,0.028,Dojo,GPU
+
+Last 300 frames (oldest first; CPU/GPU timings lag a few frames):
+frame_ms,ai_ms,fight_sim_ms,cpu_main_ms,render_thread_ms,gpu_ms,alloc_kb,gc,loading,in_fight,rollback_save_ms,rollback_restore_ms,motion_vectors_ms,upscale_ms,sim_ticks
+16.67,0.001,0.296,3.55,1.00,4.20,-1.0,0,0,1,0.000,0.000,0.103,0.038,1
+16.65,0.001,0.288,4.13,0.78,4.23,-1.0,0,0,1,0.000,0.000,0.099,0.034,1
+16.68,0.001,0.366,3.29,1.08,4.33,-1.0,0,0,1,0.000,0.000,0.084,0.025,1
+16.67,0.001,0.304,3.55,0.82,4.19,-1.0,0,0,1,0.000,0.000,0.083,0.029,1
+16.67,0.001,0.305,3.02,1.02,4.12,-1.0,0,0,1,0.000,0.000,0.081,0.042,1
+16.65,0.002,0.491,2.99,1.44,4.26,-1.0,0,0,1,0.000,0.000,0.408,0.034,1
+16.65,0.001,0.354,4.02,0.83,4.19,-1.0,0,0,1,0.000,0.000,0.219,0.049,1
+16.65,0.001,0.372,3.24,0.80,16.93,-1.0,0,0,1,0.000,0.000,0.196,0.027,1
+16.65,0.001,0.342,3.90,0.87,16.05,-1.0,0,0,1,0.000,0.000,0.174,0.027,1
+16.65,0.001,0.304,4.48,0.89,16.50,-1.0,0,0,1,0.000,0.000,0.169,0.035,1
+16.65,0.001,0.295,3.45,1.14,16.76,-1.0,0,0,1,0.000,0.000,0.200,0.030,1
+16.65,0.001,0.309,3.53,1.29,16.29,-1.0,0,0,1,0.000,0.000,0.245,0.025,1
+16.65,0.001,0.295,4.03,0.67,3.63,-1.0,0,0,1,0.000,0.000,0.168,0.037,1
+16.65,0.001,0.291,3.41,0.90,16.84,-1.0,0,0,1,0.000,0.000,0.159,0.036,1
+16.65,0.001,0.326,3.50,0.71,16.50,-1.0,0,0,1,0.000,0.000,0.165,0.023,1
+16.65,0.001,0.299,3.14,1.06,16.88,-1.0,0,0,1,0.000,0.000,0.167,0.027,1
+16.65,0.001,0.292,3.29,1.02,16.56,-1.0,0,0,1,0.000,0.000,0.227,0.035,1
+16.65,0.001,0.406,3.35,1.20,16.94,-1.0,0,0,1,0.000,0.000,0.194,0.024,1
+16.65,0.001,0.291,3.47,0.96,17.07,-1.0,0,0,1,0.000,0.000,0.163,0.036,1
+16.65,0.001,0.302,3.45,1.02,15.64,-1.0,0,0,1,0.000,0.000,0.191,0.036,1
+16.65,0.001,0.344,3.49,1.13,16.76,-1.0,0,0,1,0.000,0.000,0.377,0.061,1
+16.65,0.001,0.305,3.63,1.48,16.63,-1.0,0,0,1,0.000,0.000,0.203,0.031,1
+16.65,0.001,0.289,4.48,0.95,16.61,-1.0,0,0,1,0.000,0.000,0.167,0.029,1
+16.65,0.001,0.433,3.95,0.83,16.64,-1.0,0,0,1,0.000,0.000,0.166,0.030,1
+16.65,0.001,0.289,3.58,1.22,16.78,-1.0,0,0,1,0.000,0.000,0.161,0.031,1
+16.65,0.001,0.327,3.47,0.80,16.40,-1.0,0,0,1,0.000,0.000,0.203,0.079,1
+16.65,0.001,0.323,3.70,1.22,16.63,-1.0,0,0,1,0.000,0.000,0.168,0.026,1
+16.65,0.001,0.320,3.96,1.72,16.59,-1.0,0,0,1,0.000,0.000,0.167,0.032,1
+16.65,0.001,0.291,5.53,0.81,16.66,-1.0,0,0,1,0.000,0.000,0.175,0.037,1
+16.65,0.001,0.392,3.66,0.89,16.62,-1.0,0,0,1,0.000,0.000,0.167,0.025,1
+16.65,0.001,0.289,3.38,1.03,16.56,-1.0,0,0,1,0.000,0.000,0.193,0.031,1
+16.65,0.001,0.331,3.52,0.75,16.67,-1.0,0,0,1,0.000,0.000,0.160,0.029,1
+16.65,0.001,0.364,3.53,0.89,16.64,-1.0,0,0,1,0.000,0.000,0.227,0.025,1
+16.65,0.001,0.310,4.23,0.89,16.58,-1.0,0,0,1,0.000,0.000,0.164,0.028,1
+16.65,0.001,0.294,4.54,1.39,16.61,-1.0,0,0,1,0.000,0.000,0.159,0.026,1
+16.65,0.001,0.380,4.03,0.88,16.65,-1.0,0,0,1,0.000,0.000,0.295,0.025,1
+16.65,0.001,0.319,4.41,0.83,16.56,-1.0,0,0,1,0.000,0.000,0.162,0.025,1
+16.65,0.001,0.291,4.04,0.86,3.74,-1.0,0,0,1,0.000,0.000,0.277,0.025,1
+16.65,0.003,0.335,4.69,0.81,16.57,-1.0,0,0,1,0.000,0.000,0.162,0.036,1
+16.65,0.001,0.408,4.56,0.79,16.63,-1.0,0,0,1,0.000,0.000,0.166,0.025,1
+16.65,0.001,0.291,3.68,1.14,16.76,-1.0,0,0,1,0.000,0.000,0.162,0.031,1
+16.65,0.001,0.364,4.18,0.85,16.46,-1.0,0,0,1,0.000,0.000,0.157,0.030,1
+16.65,0.001,0.304,3.85,1.09,16.58,-1.0,0,0,1,0.000,0.000,0.203,0.035,1
+16.65,0.002,0.439,3.57,0.74,16.65,-1.0,0,0,1,0.000,0.000,0.199,0.025,1
+16.65,0.001,0.327,4.26,0.67,16.58,-1.0,0,0,1,0.000,0.000,0.161,0.026,1
+16.65,0.001,0.291,3.57,0.70,16.56,-1.0,0,0,1,0.000,0.000,0.200,0.027,1
+16.65,0.001,0.300,3.24,0.77,16.61,-1.0,0,0,1,0.000,0.000,0.163,0.031,1
+16.65,0.001,0.317,3.49,0.79,16.67,-1.0,0,0,1,0.000,0.000,0.200,0.038,1
+16.65,0.001,0.331,3.62,0.97,16.71,-1.0,0,0,1,0.000,0.000,0.226,0.029,1
+16.65,0.001,0.297,4.51,0.73,16.57,-1.0,0,0,1,0.000,0.000,0.163,0.029,1
+16.65,0.001,0.335,3.66,1.12,16.62,-1.0,0,0,1,0.000,0.000,0.306,0.032,1
+16.65,0.001,0.294,3.53,1.03,16.57,-1.0,0,0,1,0.000,0.000,0.164,0.026,1
+16.65,0.001,0.335,4.18,1.06,16.61,-1.0,0,0,1,0.000,0.000,0.166,0.025,1
+16.65,0.001,0.411,4.06,1.27,16.74,-1.0,0,0,1,0.000,0.000,0.204,0.028,1
+16.65,0.001,0.308,4.78,0.85,16.49,-1.0,0,0,1,0.000,0.000,0.159,0.030,1
+16.65,0.001,0.414,4.98,0.64,16.68,-1.0,0,0,1,0.000,0.000,0.162,0.028,1
+16.65,0.001,0.356,4.31,1.24,16.91,-1.0,0,0,1,0.000,0.000,0.171,0.039,1
+16.65,0.001,0.286,3.60,0.86,16.25,-1.0,0,0,1,0.000,0.000,0.171,0.037,1
+16.65,0.001,0.518,3.74,1.15,16.54,-1.0,0,0,1,0.000,0.000,0.167,0.025,1
+16.65,0.001,0.427,4.05,1.12,16.58,-1.0,0,0,1,0.000,0.000,0.167,0.036,1
+16.65,0.001,0.310,5.40,0.75,16.73,-1.0,0,0,1,0.000,0.000,0.165,0.026,1
+16.65,0.001,0.309,3.66,1.15,16.53,-1.0,0,0,1,0.000,0.000,0.164,0.026,1
+16.65,0.001,0.498,3.83,1.03,3.58,-1.0,0,0,1,0.000,0.000,0.162,0.051,1
+16.65,0.001,0.620,3.57,0.79,16.62,-1.0,0,0,1,0.000,0.000,0.202,0.072,1
+16.65,0.001,0.294,3.17,0.91,16.65,-1.0,0,0,1,0.000,0.000,0.163,0.025,1
+16.65,0.001,0.343,3.35,0.82,16.60,-1.0,0,0,1,0.000,0.000,0.296,0.025,1
+16.65,0.001,0.403,3.71,0.66,16.62,-1.0,0,0,1,0.000,0.000,0.160,0.026,1
+16.65,0.001,0.371,3.51,0.70,16.60,-1.0,0,0,1,0.000,0.000,0.161,0.023,1
+16.65,0.002,0.325,3.20,0.88,16.63,-1.0,0,0,1,0.000,0.000,0.202,0.026,1
+16.65,0.001,0.305,3.35,0.95,16.59,-1.0,0,0,1,0.000,0.000,0.213,0.025,1
+16.65,0.001,0.310,3.92,0.65,16.66,-1.0,0,0,1,0.000,0.000,0.176,0.037,1
+16.65,0.001,0.286,3.77,0.77,16.61,-1.0,0,0,1,0.000,0.000,0.163,0.028,1
+16.65,0.001,0.293,3.34,1.36,16.89,-1.0,0,0,1,0.000,0.000,0.168,0.041,1
+16.65,0.001,0.402,3.65,0.68,16.35,-1.0,0,0,1,0.000,0.000,0.158,0.026,1
+16.65,0.001,0.287,3.32,0.91,16.65,-1.0,0,0,1,0.000,0.000,0.210,0.024,1
+16.65,0.001,0.332,3.38,0.68,16.55,-1.0,0,0,1,0.000,0.000,0.160,0.025,1
+16.65,0.001,0.293,3.55,0.74,16.59,-1.0,0,0,1,0.000,0.000,0.174,0.024,1
+16.65,0.001,0.286,3.53,0.67,16.68,-1.0,0,0,1,0.000,0.000,0.160,0.025,1
+16.65,0.001,0.475,3.22,0.74,16.69,-1.0,0,0,1,0.000,0.000,0.174,0.036,1
+16.65,0.001,0.316,5.21,0.68,16.56,-1.0,0,0,1,0.000,0.000,0.163,0.030,1
+16.65,0.001,0.344,3.22,1.17,16.63,-1.0,0,0,1,0.000,0.000,0.298,0.027,1
+16.65,0.001,0.303,3.78,0.74,16.64,-1.0,0,0,1,0.000,0.000,0.165,0.024,1
+16.65,0.001,0.410,4.05,0.70,16.62,-1.0,0,0,1,0.000,0.000,0.217,0.028,1
+16.65,0.001,0.293,4.22,0.68,16.59,-1.0,0,0,1,0.000,0.000,0.197,0.026,1
+16.65,0.001,0.332,3.37,0.67,16.61,-1.0,0,0,1,0.000,0.000,0.163,0.026,1
+16.65,0.001,0.292,5.19,1.18,16.68,-1.0,0,0,1,0.000,0.000,0.245,0.036,1
+16.65,0.001,0.313,4.25,0.65,16.57,-1.0,0,0,1,0.000,0.000,0.194,0.029,1
+16.65,0.001,0.387,3.32,0.75,16.67,-1.0,0,0,1,0.000,0.000,0.168,0.063,1
+16.65,0.001,0.281,3.52,1.22,16.71,-1.0,0,0,1,0.000,0.000,0.256,0.025,1
+16.65,0.001,0.297,3.82,0.91,16.46,-1.0,0,0,1,0.000,0.000,0.160,0.027,1
+16.65,0.001,0.350,4.13,0.74,16.58,-1.0,0,0,1,0.000,0.000,0.165,0.026,1
+16.65,0.001,0.334,5.26,0.82,16.67,-1.0,0,0,1,0.000,0.000,0.164,0.025,1
+16.65,0.001,0.313,4.04,0.77,16.62,-1.0,0,0,1,0.000,0.000,0.163,0.024,1
+16.65,0.001,0.354,3.53,0.68,16.61,-1.0,0,0,1,0.000,0.000,0.159,0.027,1
+16.65,0.001,0.295,3.63,0.67,16.65,-1.0,0,0,1,0.000,0.000,0.170,0.025,1
+16.65,0.001,0.299,3.50,0.66,16.58,-1.0,0,0,1,0.000,0.000,0.305,0.025,1
+16.65,0.001,0.321,3.44,0.81,16.61,-1.0,0,0,1,0.000,0.000,0.166,0.032,1
+16.65,0.001,0.306,4.04,0.67,16.69,-1.0,0,0,1,0.000,0.000,0.221,0.026,1
+16.65,0.001,0.364,3.99,0.70,16.57,-1.0,0,0,1,0.000,0.000,0.174,0.035,1
+16.65,0.001,0.387,4.04,0.74,16.66,-1.0,0,0,1,0.000,0.000,0.171,0.025,1
+16.65,0.001,0.295,4.38,0.68,16.66,-1.0,0,0,1,0.000,0.000,0.167,0.029,1
+16.65,0.001,0.289,3.63,0.76,16.61,-1.0,0,0,1,0.000,0.000,0.208,0.025,1
+16.65,0.001,0.304,4.89,0.77,3.57,-1.0,0,0,1,0.000,0.000,0.167,0.038,1
+16.65,0.001,0.302,5.21,0.67,16.64,-1.0,0,0,1,0.000,0.000,0.166,0.025,1
+16.65,0.001,0.283,4.14,1.04,16.76,-1.0,0,0,1,0.000,0.000,0.164,0.026,1
+16.65,0.001,0.300,3.77,0.84,16.45,-1.0,0,0,1,0.000,0.000,0.164,0.050,1
+16.65,0.001,0.291,3.96,0.70,18.13,-1.0,0,0,1,0.000,0.000,0.159,0.025,1
+16.65,0.001,0.303,3.83,1.28,16.64,-1.0,0,0,1,0.000,0.000,0.283,0.028,1
+16.65,0.001,0.316,4.36,1.33,16.55,-1.0,0,0,1,0.000,0.000,0.196,0.025,1
+16.65,0.001,0.308,3.98,0.63,16.72,-1.0,0,0,1,0.000,0.000,0.171,0.024,1
+16.65,0.001,0.338,4.23,0.67,16.51,-1.0,0,0,1,0.000,0.000,0.296,0.025,1
+16.65,0.001,0.301,4.67,0.69,16.63,-1.0,0,0,1,0.000,0.000,0.161,0.027,1
+16.65,0.001,0.305,3.35,0.63,16.61,-1.0,0,0,1,0.000,0.000,0.166,0.024,1
+16.65,0.001,0.306,3.49,0.66,16.81,-1.0,0,0,1,0.000,0.000,0.168,0.043,1
+16.65,0.001,0.307,3.23,0.79,16.43,-1.0,0,0,1,0.000,0.000,0.161,0.035,1
+16.65,0.001,0.425,3.27,0.83,16.61,-1.0,0,0,1,0.000,0.000,0.207,0.026,1
+16.65,0.001,0.420,3.51,0.68,16.64,-1.0,0,0,1,0.000,0.000,0.168,0.028,1
+16.65,0.001,0.403,3.81,1.27,16.67,-1.0,0,0,1,0.000,0.000,0.167,0.025,1
+16.65,0.001,0.297,4.35,0.71,16.63,-1.0,0,0,1,0.000,0.000,0.163,0.028,1
+16.65,0.001,0.348,3.46,0.66,16.72,-1.0,0,0,1,0.000,0.000,0.167,0.037,1
+16.65,0.001,0.287,3.25,1.33,16.85,-1.0,0,0,1,0.000,0.000,0.163,0.037,1
+16.65,0.001,0.317,3.38,1.15,16.31,-1.0,0,0,1,0.000,0.000,0.161,0.026,1
+16.65,0.001,0.308,3.90,0.99,16.52,-1.0,0,0,1,0.000,0.000,0.171,0.036,1
+16.65,0.001,0.291,8.46,0.88,16.75,-1.0,0,0,1,0.000,0.000,0.164,0.025,1
+16.65,0.001,0.293,3.30,0.64,17.71,-1.0,0,0,1,0.000,0.000,0.163,0.048,1
+16.65,0.001,0.365,3.65,1.09,16.56,-1.0,0,0,1,0.000,0.000,0.304,0.030,1
+16.65,0.001,0.287,3.56,0.89,16.61,-1.0,0,0,1,0.000,0.000,0.163,0.038,1
+16.65,0.001,0.289,3.39,0.97,16.57,-1.0,0,0,1,0.000,0.000,0.181,0.025,1
+16.65,0.001,0.318,3.53,0.75,15.65,-1.0,0,0,1,0.000,0.000,0.192,0.026,1
+16.65,0.001,0.342,3.49,0.78,16.58,-1.0,0,0,1,0.000,0.000,0.158,0.026,1
+16.65,0.001,0.304,3.31,0.78,16.62,-1.0,0,0,1,0.000,0.000,0.181,0.025,1
+16.65,0.001,0.355,3.48,0.81,16.63,-1.0,0,0,1,0.000,0.000,0.160,0.050,1
+16.65,0.001,0.358,3.35,1.27,16.59,-1.0,0,0,1,0.000,0.000,0.161,0.028,1
+16.65,0.001,0.298,3.45,1.30,16.61,-1.0,0,0,1,0.000,0.000,0.194,0.029,1
+16.65,0.001,0.356,4.18,0.75,5.39,-1.0,0,0,1,0.000,0.000,0.162,0.037,1
+16.65,0.001,0.474,3.22,1.06,17.69,-1.0,0,0,1,0.000,0.000,0.201,0.031,1
+16.65,0.001,0.291,3.40,1.22,16.78,-1.0,0,0,1,0.000,0.000,0.181,0.026,1
+16.65,0.001,0.370,3.45,1.58,16.36,-1.0,0,0,1,0.000,0.000,0.162,0.053,1
+16.65,0.001,0.331,3.96,0.94,16.63,-1.0,0,0,1,0.000,0.000,0.210,0.026,1
+16.65,0.001,0.294,3.73,0.84,16.79,-1.0,0,0,1,0.000,0.000,0.202,0.036,1
+16.65,0.001,0.390,3.52,0.85,16.64,-1.0,0,0,1,0.000,0.000,0.298,0.026,1
+16.65,0.001,0.337,3.55,0.73,16.64,-1.0,0,0,1,0.000,0.000,0.166,0.027,1
+16.65,0.001,0.355,3.77,0.85,16.67,-1.0,0,0,1,0.000,0.000,0.166,0.034,1
+16.65,0.001,0.313,3.52,0.93,16.57,-1.0,0,0,1,0.000,0.000,0.177,0.028,1
+16.65,0.001,0.298,3.61,1.00,16.64,-1.0,0,0,1,0.000,0.000,0.162,0.029,1
+16.65,0.001,0.306,3.81,0.85,16.61,-1.0,0,0,1,0.000,0.000,0.160,0.049,1
+16.65,0.001,0.312,3.41,1.02,16.61,-1.0,0,0,1,0.000,0.000,0.160,0.035,1
+16.65,0.001,0.318,3.30,1.01,16.59,-1.0,0,0,1,0.000,0.000,0.159,0.028,1
+16.65,0.001,0.309,3.22,0.67,16.59,-1.0,0,0,1,0.000,0.000,0.160,0.024,1
+16.65,0.001,0.312,3.21,1.07,16.72,-1.0,0,0,1,0.000,0.000,0.161,0.027,1
+16.65,0.001,0.377,3.88,0.64,16.45,-1.0,0,0,1,0.000,0.000,0.202,0.040,1
+16.65,0.001,0.454,3.09,0.86,16.66,-1.0,0,0,1,0.000,0.000,0.237,0.026,1
+16.65,0.001,0.301,3.14,1.49,16.77,-1.0,0,0,1,0.000,0.000,0.177,0.060,1
+16.65,0.001,0.308,3.56,0.82,16.32,-1.0,0,0,1,0.000,0.000,0.163,0.024,1
+16.65,0.001,0.308,3.98,0.81,16.50,-1.0,0,0,1,0.000,0.000,0.164,0.028,1
+16.65,0.001,0.309,3.70,1.01,16.65,-1.0,0,0,1,0.000,0.000,0.321,0.037,1
+16.65,0.001,0.352,3.45,0.85,16.67,-1.0,0,0,1,0.000,0.000,0.160,0.026,1
+16.65,0.001,0.375,3.24,1.02,15.64,-1.0,0,0,1,0.000,0.000,0.235,0.026,1
+16.65,0.001,0.340,3.63,0.92,16.44,-1.0,0,0,1,0.000,0.000,0.179,0.038,1
+16.65,0.001,0.442,3.28,0.83,5.35,-1.0,0,0,1,0.000,0.000,0.229,0.024,1
+16.65,0.001,0.411,3.69,0.71,16.52,-1.0,0,0,1,0.000,0.000,0.166,0.028,1
+16.65,0.001,0.426,4.29,1.74,16.66,-1.0,0,0,1,0.000,0.000,0.164,0.025,1
+16.65,0.001,0.405,3.62,0.98,16.69,-1.0,0,0,1,0.000,0.000,0.196,0.025,1
+16.65,0.001,0.421,3.61,0.84,16.52,-1.0,0,0,1,0.000,0.000,0.163,0.029,1
+16.65,0.001,0.423,3.37,0.78,16.61,-1.0,0,0,1,0.000,0.000,0.165,0.025,1
+16.65,0.001,0.417,3.61,1.20,16.72,-1.0,0,0,1,0.000,0.000,0.166,0.023,1
+16.65,0.001,0.328,4.61,0.78,17.63,-1.0,0,0,1,0.000,0.000,0.233,0.037,1
+16.65,0.002,0.545,3.56,0.76,16.62,-1.0,0,0,1,0.000,0.000,0.169,0.026,1
+16.65,0.001,0.565,3.39,1.63,16.79,-1.0,0,0,1,0.000,0.000,0.230,0.047,1
+16.65,0.001,0.315,4.50,0.77,16.41,-1.0,0,0,1,0.000,0.000,0.214,0.026,1
+16.65,0.001,0.291,3.47,0.84,16.50,-1.0,0,0,1,0.000,0.000,0.298,0.028,1
+16.65,0.001,0.315,3.96,0.73,16.66,-1.0,0,0,1,0.000,0.000,0.166,0.027,1
+16.65,0.001,0.298,3.89,0.96,16.60,-1.0,0,0,1,0.000,0.000,0.212,0.030,1
+16.65,0.001,0.322,3.78,0.86,16.66,-1.0,0,0,1,0.000,0.000,0.169,0.037,1
+16.65,0.001,0.315,3.52,1.57,16.59,-1.0,0,0,1,0.000,0.000,0.166,0.028,1
+16.65,0.001,0.431,3.57,1.27,16.63,-1.0,0,0,1,0.000,0.000,0.164,0.029,1
+16.65,0.001,0.416,3.40,0.97,16.63,-1.0,0,0,1,0.000,0.000,0.163,0.036,1
+16.65,0.001,1.210,3.88,0.95,16.57,-1.0,0,0,1,0.000,0.000,0.172,0.036,1
+16.65,0.001,0.413,3.65,0.90,16.64,-1.0,0,0,1,0.000,0.000,0.252,0.029,1
+16.65,0.001,0.418,3.58,0.97,16.55,-1.0,0,0,1,0.000,0.000,0.171,0.026,1
+16.65,0.001,0.440,3.78,0.95,15.62,-1.0,0,0,1,0.000,0.000,0.248,0.028,1
+16.65,0.001,0.413,5.04,1.67,16.62,-1.0,0,0,1,0.000,0.000,0.172,0.028,1
+16.65,0.001,0.294,4.75,0.83,16.57,-1.0,0,0,1,0.000,0.000,0.160,0.024,1
+16.65,0.001,0.656,3.79,1.15,16.63,-1.0,0,0,1,0.000,0.000,0.194,0.027,1
+16.65,0.001,0.418,3.62,1.53,16.74,-1.0,0,0,1,0.000,0.000,0.164,0.028,1
+16.65,0.001,0.417,3.82,0.82,16.36,-1.0,0,0,1,0.000,0.000,0.295,0.024,1
+16.65,0.001,0.476,3.45,0.79,16.54,-1.0,0,0,1,0.000,0.000,0.163,0.035,1
+16.65,0.001,0.450,3.70,1.05,16.72,-1.0,0,0,1,0.000,0.000,0.167,0.033,1
+16.65,0.001,0.438,3.96,0.74,17.62,-1.0,0,0,1,0.000,0.000,0.161,0.027,1
+16.65,0.001,0.474,3.67,0.96,16.57,-1.0,0,0,1,0.000,0.000,0.162,0.036,1
+16.65,0.001,0.322,3.77,0.76,16.72,-1.0,0,0,1,0.000,0.000,0.163,0.024,1
+16.65,0.001,0.297,3.34,0.96,16.63,-1.0,0,0,1,0.000,0.000,0.168,0.038,1
+16.65,0.001,0.371,3.47,0.64,16.61,-1.0,0,0,1,0.000,0.000,0.170,0.027,1
+16.65,0.001,0.349,3.33,0.74,16.59,-1.0,0,0,1,0.000,0.000,0.165,0.031,1
+16.65,0.001,0.300,3.29,0.82,16.63,-1.0,0,0,1,0.000,0.000,0.157,0.027,1
+16.65,0.001,0.308,3.38,1.03,16.64,-1.0,0,0,1,0.000,0.000,0.205,0.034,1
+16.65,0.001,0.300,3.65,0.99,16.57,-1.0,0,0,1,0.000,0.000,0.236,0.041,1
+16.65,0.001,0.292,3.57,0.87,16.64,-1.0,0,0,1,0.000,0.000,0.199,0.027,1
+16.65,0.001,0.404,4.29,1.21,16.55,-1.0,0,0,1,0.000,0.000,0.167,0.032,1
+16.65,0.001,0.303,4.19,1.34,16.66,-1.0,0,0,1,0.000,0.000,0.210,0.028,1
+16.65,0.001,0.381,3.55,0.85,16.51,-1.0,0,0,1,0.000,0.000,0.298,0.025,1
+16.65,0.001,0.322,3.24,0.73,16.64,-1.0,0,0,1,0.000,0.000,0.173,0.033,1
+16.65,0.001,0.296,4.05,0.79,16.63,-1.0,0,0,1,0.000,0.000,0.183,0.025,1
+16.65,0.001,0.303,3.69,1.03,16.66,-1.0,0,0,1,0.000,0.000,0.161,0.026,1
+16.65,0.001,0.318,3.76,0.72,16.65,-1.0,0,0,1,0.000,0.000,0.169,0.039,1
+16.65,0.001,0.306,3.41,0.80,16.61,-1.0,0,0,1,0.000,0.000,0.166,0.024,1
+16.65,0.001,0.298,3.14,1.08,16.60,-1.0,0,0,1,0.000,0.000,0.164,0.027,1
+16.65,0.001,0.338,3.71,0.70,16.53,-1.0,0,0,1,0.000,0.000,0.210,0.028,1
+16.65,0.001,0.309,3.13,0.85,16.63,-1.0,0,0,1,0.000,0.000,0.203,0.052,1
+16.65,0.001,0.343,3.41,1.03,16.60,-1.0,0,0,1,0.000,0.000,0.167,0.036,1
+16.65,0.001,0.305,3.51,0.73,16.69,-1.0,0,0,1,0.000,0.000,0.171,0.028,1
+16.65,0.001,0.292,3.60,0.99,16.61,-1.0,0,0,1,0.000,0.000,0.165,0.027,1
+16.65,0.001,0.312,3.41,0.93,16.61,-1.0,0,0,1,0.000,0.000,0.219,0.028,1
+16.65,0.001,0.327,3.46,1.45,16.66,-1.0,0,0,1,0.000,0.000,0.195,0.029,1
+16.65,0.001,0.305,4.04,1.05,16.61,-1.0,0,0,1,0.000,0.000,0.299,0.026,1
+16.65,0.001,0.416,3.75,0.79,16.57,-1.0,0,0,1,0.000,0.000,0.576,0.036,1
+16.65,0.001,0.448,3.51,0.74,16.63,-1.0,0,0,1,0.000,0.000,0.171,0.025,1
+16.65,0.001,0.454,4.26,1.24,16.66,-1.0,0,0,1,0.000,0.000,0.172,0.025,1
+16.65,0.001,0.419,3.88,0.82,16.59,-1.0,0,0,1,0.000,0.000,0.167,0.028,1
+16.65,0.001,3.779,3.47,0.70,16.65,-1.0,0,0,1,0.000,0.000,0.167,0.025,1
+16.65,0.001,0.443,3.40,0.72,16.64,-1.0,0,0,1,0.000,0.000,0.166,0.024,1
+16.65,0.001,0.431,3.48,0.87,16.61,-1.0,0,0,1,0.000,0.000,0.200,0.024,1
+20.33,0.001,0.347,4.12,0.84,21.59,-1.0,0,0,1,0.000,0.000,0.207,0.024,1
+16.65,0.002,0.399,7.77,0.66,11.78,-1.0,0,0,1,0.000,0.000,0.171,0.027,1
+16.65,0.001,0.311,3.50,1.13,6.69,-1.0,0,0,1,0.000,0.000,0.189,0.027,1
+16.65,0.001,0.310,3.71,0.83,16.77,-1.0,0,0,1,0.000,0.000,0.198,0.042,1
+16.65,0.001,0.344,3.52,1.03,16.51,-1.0,0,0,1,0.000,0.000,0.182,0.035,1
+16.65,0.001,0.301,3.94,0.91,16.61,-1.0,0,0,1,0.000,0.000,0.268,0.060,1
+16.65,0.001,0.384,3.48,1.35,16.54,-1.0,0,0,1,0.000,0.000,0.216,0.024,1
+16.65,0.001,0.292,4.96,1.32,6.67,-1.0,0,0,1,0.000,0.000,0.209,0.039,1
+16.65,0.001,0.325,4.26,0.86,16.50,-1.0,0,0,1,0.000,0.000,0.389,0.026,1
+16.65,0.001,0.339,3.58,0.84,16.66,-1.0,0,0,1,0.000,0.000,0.190,0.054,1
+16.65,0.001,0.314,3.96,0.83,16.57,-1.0,0,0,1,0.000,0.000,0.249,0.035,1
+16.65,0.001,0.312,3.76,1.03,16.60,-1.0,0,0,1,0.000,0.000,0.255,0.028,1
+16.65,0.001,0.336,3.64,1.11,16.62,-1.0,0,0,1,0.000,0.000,0.202,0.038,1
+16.65,0.001,0.310,3.92,1.57,16.62,-1.0,0,0,1,0.000,0.000,0.174,0.033,1
+16.65,0.001,0.288,3.78,1.19,15.57,-1.0,0,0,1,0.000,0.000,0.174,0.024,1
+16.65,0.001,0.344,3.57,0.92,16.63,-1.0,0,0,1,0.000,0.000,0.182,0.025,1
+16.65,0.001,0.291,3.69,1.06,16.55,-1.0,0,0,1,0.000,0.000,0.171,0.036,1
+16.65,0.001,0.308,3.40,0.92,16.52,-1.0,0,0,1,0.000,0.000,0.177,0.029,1
+16.65,0.001,0.346,3.46,1.21,16.67,-1.0,0,0,1,0.000,0.000,0.382,0.049,1
+16.65,0.001,0.289,3.50,0.98,16.57,-1.0,0,0,1,0.000,0.000,0.175,0.026,1
+16.65,0.001,0.290,3.53,1.28,16.61,-1.0,0,0,1,0.000,0.000,0.173,0.032,1
+16.65,0.001,0.301,4.66,0.96,16.63,-1.0,0,0,1,0.000,0.000,0.210,0.025,1
+16.65,0.001,0.287,3.73,1.93,16.69,-1.0,0,0,1,0.000,0.000,0.174,0.024,1
+16.65,0.001,0.303,4.77,1.18,16.55,-1.0,0,0,1,0.000,0.000,0.308,0.027,1
+16.65,0.001,0.316,4.07,0.90,16.57,-1.0,0,0,1,0.000,0.000,0.171,0.055,1
+16.65,0.001,0.328,4.04,0.87,16.69,-1.0,0,0,1,0.000,0.000,0.253,0.038,1
+16.65,0.001,0.288,4.08,0.87,16.60,-1.0,0,0,1,0.000,0.000,0.170,0.038,1
+16.65,0.001,0.340,4.21,1.87,5.43,-1.0,0,0,1,0.000,0.000,0.172,0.028,1
+16.65,0.001,0.438,4.18,0.98,16.58,-1.0,0,0,1,0.000,0.000,0.261,0.023,1
+16.65,0.001,0.303,3.98,0.87,16.58,-1.0,0,0,1,0.000,0.000,0.178,0.027,1
+16.65,0.001,0.311,4.54,0.89,16.63,-1.0,0,0,1,0.000,0.000,0.170,0.025,1
+16.65,0.001,0.305,4.16,1.08,16.56,-1.0,0,0,1,0.000,0.000,0.174,0.028,1
+16.65,0.001,0.418,4.46,0.94,16.70,-1.0,0,0,1,0.000,0.000,0.270,0.038,1
+16.65,0.001,0.319,4.07,0.81,16.59,-1.0,0,0,1,0.000,0.000,0.170,0.027,1
+16.65,0.001,0.287,3.57,0.79,17.52,-1.0,0,0,1,0.000,0.000,0.168,0.024,1
+16.65,0.001,0.285,3.61,0.81,16.65,-1.0,0,0,1,0.000,0.000,0.171,0.041,1
+16.65,0.001,0.447,3.38,0.70,16.69,-1.0,0,0,1,0.000,0.000,0.202,0.034,1
+16.65,0.001,0.621,3.25,0.96,16.62,-1.0,0,0,1,0.000,0.000,0.233,0.028,1
+16.65,0.001,0.327,3.60,1.40,16.56,-1.0,0,0,1,0.000,0.000,0.305,0.030,1
+16.65,0.001,0.329,4.42,0.95,16.57,-1.0,0,0,1,0.000,0.000,0.168,0.027,1
+16.65,0.001,0.349,3.90,0.88,16.69,-1.0,0,0,1,0.000,0.000,0.251,0.026,1
+16.65,0.001,0.289,4.06,0.80,15.50,-1.0,0,0,1,0.000,0.000,0.176,0.027,1
+16.65,0.001,0.290,3.29,0.97,16.65,-1.0,0,0,1,0.000,0.000,0.170,0.024,1
+16.65,0.001,0.322,3.63,0.77,16.79,-1.0,0,0,1,0.000,0.000,0.176,0.029,1
+16.65,0.001,0.307,3.18,0.67,16.45,-1.0,0,0,1,0.000,0.000,0.167,0.035,1
+16.65,0.001,0.315,3.26,0.78,16.71,-1.0,0,0,1,0.000,0.000,0.168,0.023,1
+16.65,0.001,0.299,3.45,1.03,16.59,-1.0,0,0,1,0.000,0.000,0.170,0.027,1
+16.65,0.001,0.294,3.81,0.72,16.68,-1.0,0,0,1,0.000,0.000,0.208,0.027,1
+16.65,0.001,0.299,3.09,0.62,16.54,-1.0,0,0,1,0.000,0.000,0.174,0.027,1
+16.65,0.001,0.315,3.41,0.69,16.56,-1.0,0,0,1,0.000,0.000,0.173,0.026,1
+16.65,0.001,0.295,3.42,0.71,16.67,-1.0,0,0,1,0.000,0.000,0.172,0.024,1
+16.65,0.001,0.319,3.12,0.74,16.54,-1.0,0,0,1,0.000,0.000,0.172,0.030,1
+16.65,0.001,0.376,3.38,0.59,16.75,-1.0,0,0,1,0.000,0.000,0.231,0.026,1
+16.65,0.001,0.348,3.27,1.01,16.79,-1.0,0,0,1,0.000,0.000,0.309,0.029,1
+16.65,0.001,0.303,3.37,1.22,16.37,-1.0,0,0,1,0.000,0.000,0.171,0.026,1
+16.65,0.001,0.361,4.34,0.90,16.55,-1.0,0,0,1,0.000,0.000,0.176,0.024,1
+16.65,0.001,0.288,3.88,0.72,5.20,-1.0,0,0,1,0.000,0.000,0.174,0.026,1
+16.65,0.001,0.301,3.24,1.01,16.59,-1.0,0,0,1,0.000,0.000,0.168,0.028,1
+16.65,0.001,0.306,3.20,0.73,16.62,-1.0,0,0,1,0.000,0.000,0.171,0.027,1
+16.65,0.001,0.290,3.55,0.74,16.62,-1.0,0,0,1,0.000,0.000,0.169,0.026,1
+16.65,0.001,0.313,3.12,0.75,16.95,-1.0,0,0,1,0.000,0.000,0.173,0.025,1
+16.65,0.001,0.307,3.11,0.64,16.21,-1.0,0,0,1,0.000,0.000,0.173,0.026,1
+16.65,0.001,0.298,3.18,0.66,16.77,-1.0,0,0,1,0.000,0.000,0.167,0.026,1
+16.65,0.001,0.372,3.30,0.86,16.58,-1.0,0,0,1,0.000,0.000,0.213,0.036,1
+16.65,0.001,0.301,3.18,0.72,16.56,-1.0,0,0,1,0.000,0.000,0.171,0.027,1
+16.65,0.001,0.323,3.24,0.76,16.86,-1.0,0,0,1,0.000,0.000,0.168,0.026,1
+16.65,0.001,0.293,3.43,0.71,16.32,-1.0,0,0,1,0.000,0.000,0.237,0.038,1
+16.65,0.001,0.303,3.39,0.68,16.62,-1.0,0,0,1,0.000,0.000,0.171,0.026,1
+16.65,0.001,0.348,3.12,1.01,16.56,-1.0,0,0,1,0.000,0.000,0.392,0.039,1
+16.65,0.001,0.309,3.68,0.70,16.62,-1.0,0,0,1,0.000,0.000,0.170,0.026,1
+16.65,0.001,0.309,3.18,0.91,16.65,-1.0,0,0,1,0.000,0.000,0.166,0.028,1
+16.65,0.001,0.325,4.62,0.72,16.61,-1.0,0,0,1,0.000,0.000,0.171,0.023,1
+16.65,0.001,0.338,3.27,0.86,16.56,-1.0,0,0,1,0.000,0.000,0.167,0.039,1
+16.65,0.001,0.299,3.31,0.71,16.72,-1.0,0,0,1,0.000,0.000,0.177,0.054,1
+16.65,0.001,0.295,3.12,0.86,16.55,-1.0,0,0,1,0.000,0.000,0.171,0.026,1
+16.65,0.001,0.314,3.61,0.88,16.64,-1.0,0,0,1,0.000,0.000,0.172,0.029,1
+16.65,0.001,0.329,3.34,0.65,16.62,-1.0,0,0,1,0.000,0.000,0.209,0.026,1
+16.65,0.001,0.293,3.31,0.76,16.64,-1.0,0,0,1,0.000,0.000,0.227,0.027,1
