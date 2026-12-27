@@ -1,0 +1,3 @@
+type=sprite
+texture=textures/fl_pip_boss.png
+pixels_per_unit=100
