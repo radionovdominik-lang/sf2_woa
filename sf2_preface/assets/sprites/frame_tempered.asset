@@ -1,0 +1,3 @@
+type=sprite
+texture=textures/frame_tempered.png
+pixels_per_unit=100
