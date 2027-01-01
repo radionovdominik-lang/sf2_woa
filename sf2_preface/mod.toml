@@ -1,0 +1,10 @@
+schema = 1
+id = "sf2_preface"
+name = "Shadow Fight 2: Preface"
+version = "0.2.0"
+authors = ["Preface Mod Team"]
+entrypoint = "scripts/main.lua"
+
+[[dependencies]]
+id = "core"
+version = ">=2.0 <3.0"
